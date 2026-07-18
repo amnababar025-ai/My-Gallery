@@ -27,7 +27,7 @@ return MouseRegion(
       Stack(
         children: [
           ClipRRect(
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(15),
             child: Image.asset(widget.imagepath, fit: BoxFit.cover,),
             ),
             Positioned(
@@ -44,7 +44,7 @@ return MouseRegion(
                    
                 ),
                 padding: const EdgeInsets.all(5),
-              child: Icon(Icons.open_in_new, color: Colors.white),
+              child: Icon(Icons.unfold_more, color: Colors.white),
               )
               )
             )
@@ -62,7 +62,7 @@ return MouseRegion(
                  
                 )
                ),
-              const SizedBox(height : 5)
+              const SizedBox(height : 20)
     ],
   ),
 );

@@ -3,6 +3,7 @@ import 'package:photo_gallery/widget/gallery_tile.dart';
 import 'detail_screen.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 
+
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
   
@@ -46,33 +47,34 @@ class HomeScreen extends StatefulWidget {
   @override
   Widget build (BuildContext context){
     return Scaffold(
-      backgroundColor: const Color.fromARGB(255, 234, 234, 234),
-      appBar: AppBar(title:
-        const Text(
-        "Amna's Gallery",
+      backgroundColor: const Color.fromARGB(255, 71, 65, 31).withValues(alpha: 0.1),
+      appBar: AppBar(
+        backgroundColor : const Color.fromARGB(255, 28, 80, 33).withValues(alpha: 0.4),
+        elevation: 50,
+        shadowColor: Colors.black,
+        
+        title: const Text(
+        "Gallery",
+        textAlign: TextAlign.left,
         style: TextStyle(
-          fontSize: 40,
-          fontWeight: FontWeight.bold,
-          color: Colors.black,
+          fontSize: 30,
+          color: Color.fromARGB(255, 250, 249, 249),
+                 
         )    
-          
         ),    
-      centerTitle: true,
-      backgroundColor: const Color.fromARGB(255, 159, 158, 158),
+      
       ),
       body: MasonryGridView.count(
         
         padding: const EdgeInsets.all(20),
-        itemCount: images.length,
           crossAxisCount: 4,
           crossAxisSpacing: 8,
           mainAxisSpacing: 8,
-          
-           
+
+        itemCount: images.length,   
         itemBuilder: (context , index){
-          
+
           final imagepath = images[index];
-          
           final title = [
           'Stag Beetle',
           'Spider-butterfly Hybrid',
@@ -111,12 +113,12 @@ class HomeScreen extends StatefulWidget {
                   builder:(context) => DetailScreen(imagepath: imagepath)
               ));
             },
-
+         
             child: GalleryTile(
               imagepath: imagepath,
               title: title[index],
-              )
-       
+              ),
+          
         ) ;
         }
       )
